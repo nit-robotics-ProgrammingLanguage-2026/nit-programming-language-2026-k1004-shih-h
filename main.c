@@ -1,22 +1,37 @@
 #include <stdio.h>
 
+#define GRID_ROWS 3
+#define GRID_COLS 3
+
 int main(void)
 {
-    int x[3][3];
-    int *p = &x[0][0];
-    int a, b;
-    for (a = 0; a < 9; a++)
+    int grid[GRID_ROWS][GRID_COLS];
+
+    /* 9個の整数を行優先の順で3x3配列へ読み込む */
+    for (int row_index = 0; row_index < GRID_ROWS; row_index++)
     {
-        scanf("%d", p + a);
-    }
-    for (a = 0; a < 3; a++)
-    {
-        for (b = 0; b < 3; b++)
+        for (int col_index = 0; col_index < GRID_COLS; col_index++)
         {
-            printf("%d", *(p + b * 3 + a));
-            if (b < 2) printf(" ");
+            if (scanf("%d", &grid[row_index][col_index]) != 1)
+            {
+                return 1;
+            }
+        }
+    }
+
+    /* 行と列を入れ替えた転置行列として3行×3列で出力する */
+    for (int row_index = 0; row_index < GRID_ROWS; row_index++)
+    {
+        for (int col_index = 0; col_index < GRID_COLS; col_index++)
+        {
+            if (col_index > 0)
+            {
+                printf(" ");
+            }
+            printf("%d", grid[col_index][row_index]);
         }
         printf("\n");
     }
+
     return 0;
 }
